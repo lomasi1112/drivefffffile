@@ -37,3 +37,11 @@ app.use('/invites', inviteRouter)
 app.use('/audit-logs', auditLogRouter)
 app.use('/system', systemRouter)
 app.use(errorMiddleware)
+
+// Vercel sends requests with the /api prefix, and may start this file directly,
+// so it needs a default export that accepts both /api/... and unprefixed paths.
+const root = express()
+root.use('/api', app)
+root.use(app)
+
+export default root
